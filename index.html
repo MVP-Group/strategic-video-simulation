@@ -121,28 +121,22 @@
             </svg>
             <p class="ph" style="left:0.000%;top:27.481%">Observed scene</p>
             <div class="pb pframe" style="left:0.000%;top:37.023%;width:15.882%;height:29.008%"><img src="assets/posters/basketball-start.webp" alt="Initial basketball frame at the decision point" loading="lazy"></div>
-            <p class="pc" style="left:0.000%;top:67.557%;width:15.882%">observed frame<br>at the decision point</p>
             <p class="pb pfro" style="left:18.588%;top:33.588%;width:10.588%"><svg viewBox="0 0 20 22" aria-hidden="true"><rect x="2" y="9" width="16" height="12" rx="3" fill="currentColor"/><path d="M5.5 9V6.5a4.5 4.5 0 0 1 9 0V9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>frozen</p>
             <div class="pb pgen" style="left:18.588%;top:40.840%;width:10.588%;height:21.374%"><strong>Video<br>generator</strong><span>Seedance 2.0</span></div>
-            <p class="pc" style="left:17.412%;top:64.122%;width:12.941%">simulates<br>alternative plays</p>
             <p class="ph" style="left:32.471%;top:0.763%">Generated plays</p>
             <div class="pb pframe" style="left:32.471%;top:8.969%;width:13.176%;height:24.046%"><video src="assets/video/basketball-inside.mp4" poster="assets/posters/basketball-inside.webp" muted playsinline preload="none" data-auto aria-label="Generated play A: pass inside for a shot at the rim"></video><span class="pbadge">Play A</span></div>
             <div class="pb pframe" style="left:32.471%;top:39.504%;width:13.176%;height:24.046%"><video src="assets/video/passive-defense.mp4" poster="assets/posters/passive-defense.webp" muted playsinline preload="none" data-auto aria-label="Generated play B, rejected: two players merged together"></video><span class="pbadge">Play B</span></div>
             <div class="pb pframe" style="left:32.471%;top:70.038%;width:13.176%;height:24.046%"><video src="assets/video/basketball-kickout.mp4" poster="assets/posters/basketball-kickout.webp" muted playsinline preload="none" data-auto aria-label="Generated play C: drive and kick out for a three"></video><span class="pbadge">Play C</span></div>
-            <p class="pc" style="left:32.471%;top:95.038%;width:13.176%">K sampled plays</p>
             <div class="pb pver" style="left:48.235%;top:8.969%;width:10.000%;height:85.115%">Verification</div>
-            <p class="pc" style="left:47.353%;top:95.038%;width:11.765%">by domain experts</p>
             <div class="pb pmark ok" style="left:60.118%;top:16.412%;width:3.529%" role="img" aria-label="Play A passes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <div class="pb pmark no" style="left:58.647%;top:45.802%;width:6.471%" role="img" aria-label="Play B is rejected: two players merged together"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg><small>rejected</small><small class="why">two players merged together</small></div>
             <div class="pb pmark ok" style="left:60.118%;top:77.481%;width:3.529%" role="img" aria-label="Play C passes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <div class="pb pvalm" style="left:65.294%;top:8.969%;width:8.235%;height:85.115%"><strong>Value<br>model</strong></div>
-            <p class="pc" style="left:63.529%;top:95.038%;width:11.765%">expected points</p>
             <div class="pb pscore" style="left:75.529%;top:12.977%;width:10.118%"><b>A: 1.42</b><div class="bar"><i style="width:79%"></i></div></div>
             <div class="pb pscore" style="left:75.529%;top:74.046%;width:10.118%"><b>C: 1.24</b><div class="bar"><i style="width:69%"></i></div></div>
             <div class="pb pwin" style="left:75.353%;top:12.405%;width:10.471%;height:17.176%" aria-hidden="true"></div>
             <p class="ph" style="left:88.353%;top:29.198%">Selected play</p>
             <div class="pb pframe win" style="left:88.353%;top:40.840%;width:11.647%;height:21.374%"><video src="assets/video/basketball-inside.mp4" poster="assets/posters/basketball-inside.webp" muted playsinline preload="none" data-auto aria-label="Selected play A: pass inside for a shot at the rim"></video><span class="pbadge">Play A</span></div>
-            <p class="pc" style="left:88.353%;top:64.122%;width:11.647%">recommended decision</p>
           </div>
         </div>
         <p class="bigline">The evaluation set contains <b>100 basketball scenes</b> and <b>100 soccer scenes</b>.</p>
@@ -209,7 +203,7 @@
             <button type="button" data-sport="soccer" aria-pressed="false">Soccer</button>
           </div>
         </div>
-        <p class="lead">For the strongest model, experts found errors in <strong>34% of basketball</strong> and <strong>73% of soccer</strong> continuations in the repeated-sampling study.</p>
+        <p class="lead">For the strongest model, experts still found errors in <strong>34% of basketball</strong> and <strong>73% of soccer</strong> continuations in the repeated-sampling study.</p>
         <div data-sport-panel="basketball" data-seq>
           <p class="row-label">Physical errors</p>
           <div class="fails">
