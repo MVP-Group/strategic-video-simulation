@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Can pretrained video generators simulate realistic, valuable, and diverse alternative plays from one frame?">
+  <meta name="robots" content="noindex">
+  <title>Can Video Generators Simulate Strategic Behavior?</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top">Strategic Video Simulation</a>
+      <div class="nav-actions">
+        <a href="#video">Video</a>
+        <a href="#examples">Examples</a>
+        <a href="#framework">Study</a>
+        <a href="#results">Results</a>
+        <a href="#about">Paper</a>
+        <button class="toggle" type="button" id="autoplay-toggle" aria-pressed="true">Autoplay</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="page-title">
+      <h1 id="page-title">Can Video Generators<br class="desktop-break"> Simulate Strategic Behavior?</h1>
+      <p class="authors">Han Yi<sup>*</sup>, Yulu Pan<sup>*</sup>, and Gedas Bertasius</p>
+      <p class="affiliation">University of North Carolina at Chapel Hill</p>
+      <p class="note equal">* Equal contribution</p>
+    </section>
+
+    <section class="chapter promo-section" id="video" aria-labelledby="promo-title">
+      <div class="wrap video-wrap">
+        <div class="promo-heading"><h2 id="promo-title">Project video</h2></div>
+        <video class="promo-video" src="assets/video/promo.mp4" poster="assets/posters/promo.webp" controls muted playsinline preload="none" data-auto aria-label="Project promo video">
+          <a href="assets/video/promo.mp4">Download the project video</a>
+        </video>
+      </div>
+    </section>
+
+    <section class="chapter" id="examples">
+      <div class="wrap" data-sport-switcher>
+        <div class="chapter-head">
+          <div><p class="eyebrow">Motivation</p><h2>Which play is better?</h2></div>
+          <div class="switch" role="group" aria-label="Select sport">
+            <button type="button" data-sport="basketball" aria-pressed="true">Basketball</button>
+            <button type="button" data-sport="soccer" aria-pressed="false">Soccer</button>
+          </div>
+        </div>
+        <p class="lead">A real game only shows us what happened. Can we use a video generator to explore what might have happened if the team made a different choice?</p>
+        <div class="versus" data-sport-panel="basketball" data-seq>
+          <figure class="cell still">
+            <div class="vid"><img src="assets/posters/hero-start.webp" alt="The initial basketball frame shared by both plays"></div>
+            <figcaption class="cap play-cap">
+              <div><span class="clip-kind" data-tone="input">The scene</span><strong>What should the team in red do to get the best shot?</strong></div>
+            </figcaption>
+          </figure>
+          <figure class="cell real">
+            <button type="button" class="vid" data-zoom data-cap="Real play: Drive and contested jumper · 0.95 expected points" aria-label="Enlarge video: Real play: Drive and contested jumper · 0.95 expected points"><video src="assets/video/hero-real.mp4" poster="assets/posters/hero-real.webp" muted playsinline preload="none" data-auto></video></button>
+            <figcaption class="cap play-cap">
+              <div><span class="clip-kind" data-tone="real">Real play</span><strong>Drive and contested jumper</strong></div>
+              <p class="play-value"><b>0.95</b><span>expected points</span></p>
+            </figcaption>
+          </figure>
+          <figure class="cell generated">
+            <button type="button" class="vid" data-zoom data-cap="Generated play: Pick-and-roll layup · 1.65 expected points" aria-label="Enlarge video: Generated play: Pick-and-roll layup · 1.65 expected points"><video src="assets/video/hero-generated.mp4" poster="assets/posters/hero-generated.webp" muted playsinline preload="none" data-auto></video></button>
+            <figcaption class="cap play-cap">
+              <div><span class="clip-kind" data-tone="generated">Generated play</span><strong>Pick-and-roll layup</strong></div>
+              <p class="play-value"><b>1.65</b><span>expected points</span></p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="versus" data-sport-panel="soccer" data-seq hidden>
+          <figure class="cell still">
+            <div class="vid"><img src="assets/posters/soccer-start.webp" alt="The initial soccer frame shared by both plays"></div>
+            <figcaption class="cap play-cap">
+              <div><span class="clip-kind" data-tone="input">The scene</span><strong>What should the team in red do to get the best shot?</strong></div>
+            </figcaption>
+          </figure>
+          <figure class="cell real">
+            <button type="button" class="vid" data-zoom data-cap="Real play: Broadcast continuation · 0.12 expected goals" aria-label="Enlarge video: Real play: Broadcast continuation · 0.12 expected goals"><video src="assets/video/soccer-real.mp4" poster="assets/posters/soccer-real.webp" muted playsinline preload="none" data-auto></video></button>
+            <figcaption class="cap play-cap">
+              <div><span class="clip-kind" data-tone="real">Real play</span><strong>Broadcast continuation</strong></div>
+              <p class="play-value"><b>0.12</b><span>expected goals</span></p>
+            </figcaption>
+          </figure>
+          <figure class="cell generated">
+            <button type="button" class="vid" data-zoom data-cap="Generated play: High cross into the box · 0.38 expected goals" aria-label="Enlarge video: Generated play: High cross into the box · 0.38 expected goals"><video src="assets/video/soccer-cross.mp4" poster="assets/posters/soccer-cross.webp" muted playsinline preload="none" data-auto></video></button>
+            <figcaption class="cap play-cap">
+              <div><span class="clip-kind" data-tone="generated">Generated play</span><strong>High cross into the box</strong></div>
+              <p class="play-value"><b>0.38</b><span>expected goals</span></p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter alternate" id="framework">
+      <div class="wrap">
+        <p class="eyebrow">Study design</p>
+        <h2>Simulating Alternative Plays</h2>
+        <p class="lead">From one broadcast frame, a pretrained video generator samples alternative plays. Experts screen them for realism, then a value model scores the plays that pass.</p>
+        <div class="pipeline-scroll">
+          <div class="pipeline" role="group" aria-label="From one observed frame, a frozen video generator samples plays A, B, and C. Verification accepts A and C and rejects B. The value model scores A at 1.42 and C at 1.24 expected points, and play A is selected." data-sync>
+            <svg class="wires" viewBox="0 0 1700 524" aria-hidden="true">
+              <defs>
+                <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#789bc6"/></marker>
+                <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#efc17a"/></marker>
+              </defs>
+              <g fill="none" stroke="#789bc6" stroke-width="3" marker-end="url(#ah)">
+                <path d="M274,270 L310,270"/><path d="M496,270 C514,270 504,110 522,110 H546"/><path d="M496,270 L546,270"/><path d="M496,270 C514,270 504,430 522,430 H546"/>
+                <path d="M780,110 L814,110"/><path d="M780,270 L814,270"/><path d="M780,430 L814,430"/><path d="M994,110 L1020,110"/><path d="M994,270 L1020,270"/><path d="M994,430 L1020,430"/>
+                <path d="M1084,110 L1104,110"/><path d="M1084,430 L1104,430"/><path d="M1254,110 L1278,110"/><path d="M1254,430 L1278,430"/>
+              </g>
+              <path d="M1461,110 C1477,110 1466,270 1481,270 H1496" fill="none" stroke="#efc17a" stroke-width="4" marker-end="url(#ahg)"/>
+            </svg>
+            <p class="ph" style="left:0.000%;top:27.481%">Observed scene</p>
+            <div class="pb pframe" style="left:0.000%;top:37.023%;width:15.882%;height:29.008%"><img src="assets/posters/basketball-start.webp" alt="Initial basketball frame at the decision point" loading="lazy"></div>
+            <p class="pc" style="left:0.000%;top:67.557%;width:15.882%">observed frame<br>at the decision point</p>
+            <p class="pb pfro" style="left:18.588%;top:33.588%;width:10.588%"><svg viewBox="0 0 20 22" aria-hidden="true"><rect x="2" y="9" width="16" height="12" rx="3" fill="currentColor"/><path d="M5.5 9V6.5a4.5 4.5 0 0 1 9 0V9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>frozen</p>
+            <div class="pb pgen" style="left:18.588%;top:40.840%;width:10.588%;height:21.374%"><strong>Video<br>generator</strong><span>Seedance 2.0</span></div>
+            <p class="pc" style="left:17.412%;top:64.122%;width:12.941%">simulates<br>alternative plays</p>
+            <p class="ph" style="left:32.471%;top:0.763%">Generated plays</p>
+            <div class="pb pframe" style="left:32.471%;top:8.969%;width:13.176%;height:24.046%"><video src="assets/video/basketball-inside.mp4" poster="assets/posters/basketball-inside.webp" muted playsinline preload="none" data-auto aria-label="Generated play A: pass inside for a shot at the rim"></video><span class="pbadge">Play A</span></div>
+            <div class="pb pframe" style="left:32.471%;top:39.504%;width:13.176%;height:24.046%"><video src="assets/video/passive-defense.mp4" poster="assets/posters/passive-defense.webp" muted playsinline preload="none" data-auto aria-label="Generated play B, rejected: two players merged together"></video><span class="pbadge">Play B</span></div>
+            <div class="pb pframe" style="left:32.471%;top:70.038%;width:13.176%;height:24.046%"><video src="assets/video/basketball-kickout.mp4" poster="assets/posters/basketball-kickout.webp" muted playsinline preload="none" data-auto aria-label="Generated play C: drive and kick out for a three"></video><span class="pbadge">Play C</span></div>
+            <p class="pc" style="left:32.471%;top:95.038%;width:13.176%">K sampled plays</p>
+            <div class="pb pver" style="left:48.235%;top:8.969%;width:10.000%;height:85.115%">Verification</div>
+            <p class="pc" style="left:47.353%;top:95.038%;width:11.765%">by domain experts</p>
+            <div class="pb pmark ok" style="left:60.118%;top:16.412%;width:3.529%" role="img" aria-label="Play A passes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="pb pmark no" style="left:58.647%;top:45.802%;width:6.471%" role="img" aria-label="Play B is rejected: two players merged together"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg><small>rejected</small><small class="why">two players merged together</small></div>
+            <div class="pb pmark ok" style="left:60.118%;top:77.481%;width:3.529%" role="img" aria-label="Play C passes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="pb pvalm" style="left:65.294%;top:8.969%;width:8.235%;height:85.115%"><strong>Value<br>model</strong></div>
+            <p class="pc" style="left:63.529%;top:95.038%;width:11.765%">expected points</p>
+            <div class="pb pscore" style="left:75.529%;top:12.977%;width:10.118%"><b>A: 1.42</b><div class="bar"><i style="width:79%"></i></div></div>
+            <div class="pb pscore" style="left:75.529%;top:74.046%;width:10.118%"><b>C: 1.24</b><div class="bar"><i style="width:69%"></i></div></div>
+            <div class="pb pwin" style="left:75.353%;top:12.405%;width:10.471%;height:17.176%" aria-hidden="true"></div>
+            <p class="ph" style="left:88.353%;top:29.198%">Selected play</p>
+            <div class="pb pframe win" style="left:88.353%;top:40.840%;width:11.647%;height:21.374%"><video src="assets/video/basketball-inside.mp4" poster="assets/posters/basketball-inside.webp" muted playsinline preload="none" data-auto aria-label="Selected play A: pass inside for a shot at the rim"></video><span class="pbadge">Play A</span></div>
+            <p class="pc" style="left:88.353%;top:64.122%;width:11.647%">recommended decision</p>
+          </div>
+        </div>
+        <p class="bigline">The evaluation set contains <b>100 basketball scenes</b> and <b>100 soccer scenes</b>.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="failures">
+      <div class="wrap">
+        <p class="eyebrow">Realism</p>
+        <h2>Are Simulated Plays Realistic?</h2>
+        <div class="subsection" data-sport-switcher>
+        <div class="chapter-head sub-head">
+          <h3 class="group-title">Model Comparison</h3>
+          <div class="switch" role="group" aria-label="Select sport">
+            <button type="button" data-sport="basketball" aria-pressed="true">Basketball</button>
+            <button type="button" data-sport="soccer" aria-pressed="false">Soccer</button>
+          </div>
+        </div>
+        <p class="lead">Example continuations that the nine models generate from the same initial frame.</p>
+        <div class="mgrid" data-sport-panel="basketball" data-reel-group>
+          <figure class="cell still"><div class="vid"><img src="assets/posters/basketball-model-init.webp" alt="Initial basketball frame given to every model" loading="lazy"></div><figcaption class="cap"><span class="mn">Initial frame</span></figcaption></figure>
+          <figure class="cell real"><button type="button" class="vid" data-zoom data-cap="Real play" aria-label="Enlarge video: Real play"><video src="assets/video/basketball-model-real.mp4" poster="assets/posters/basketball-model-real.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">Real play</span></figcaption></figure>
+          <div class="mgen">
+            <button class="rnav up" type="button" aria-label="Previous model" hidden>↑</button>
+            <div class="reel">
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="Seedance 2.0" aria-label="Enlarge video: Seedance 2.0"><video src="assets/video/basketball-model-sd20.mp4" poster="assets/posters/basketball-model-sd20.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">Seedance 2.0</span><span class="mt">closed</span><span class="rc">1 / 9</span></figcaption></figure>
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="Wan 3.0" aria-label="Enlarge video: Wan 3.0"><video src="assets/video/basketball-model-wan30.mp4" poster="assets/posters/basketball-model-wan30.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">Wan 3.0</span><span class="mt">closed</span><span class="rc">2 / 9</span></figcaption></figure>
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="Seedance 2.5" aria-label="Enlarge video: Seedance 2.5"><video src="assets/video/basketball-model-sd25.mp4" poster="assets/posters/basketball-model-sd25.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">Seedance 2.5</span><span class="mt">closed</span><span class="rc">3 / 9</span></figcaption></figure>
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="Grok Imagine Video 1.5" aria-label="Enlarge video: Grok Imagine Video 1.5"><video src="assets/video/basketball-model-grok15.mp4" poster="assets/posters/basketball-model-grok15.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">Grok Imagine Video 1.5</span><span class="mt">closed</span><span class="rc">4 / 9</span></figcaption></figure>
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="MiniMax H3 Max" aria-label="Enlarge video: MiniMax H3 Max"><video src="assets/video/basketball-model-h3max.mp4" poster="assets/posters/basketball-model-h3max.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">MiniMax H3 Max</span><span class="mt">closed</span><span class="rc">5 / 9</span></figcaption></figure>
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="MiniMax-H3 Base" aria-label="Enlarge video: MiniMax-H3 Base"><video src="assets/video/basketball-model-h3base.mp4" poster="assets/posters/basketball-model-h3base.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">MiniMax-H3 Base</span><span class="mt">open</span><span class="rc">6 / 9</span></figcaption></figure>
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="Wan 2.2" aria-label="Enlarge video: Wan 2.2"><video src="assets/video/basketball-model-wan22.mp4" poster="assets/posters/basketball-model-wan22.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">Wan 2.2</span><span class="mt">open</span><span class="rc">7 / 9</span></figcaption></figure>
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="HunyuanVideo 1.5" aria-label="Enlarge video: HunyuanVideo 1.5"><video src="assets/video/basketball-model-hy15.mp4" poster="assets/posters/basketball-model-hy15.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">HunyuanVideo 1.5</span><span class="mt">open</span><span class="rc">8 / 9</span></figcaption></figure>
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="LTX-2 19B" aria-label="Enlarge video: LTX-2 19B"><video src="assets/video/basketball-model-ltx2.mp4" poster="assets/posters/basketball-model-ltx2.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">LTX-2 19B</span><span class="mt">open</span><span class="rc">9 / 9</span></figcaption></figure>
+            </div>
+            <button class="rnav down" type="button" aria-label="Next model">↓</button>
+          </div>
+        </div>
+        <div class="mgrid" data-sport-panel="soccer" data-reel-group hidden>
+          <figure class="cell still"><div class="vid"><img src="assets/posters/soccer-model-init.webp" alt="Initial soccer frame given to every model" loading="lazy"></div><figcaption class="cap"><span class="mn">Initial frame</span></figcaption></figure>
+          <figure class="cell real"><button type="button" class="vid" data-zoom data-cap="Real play" aria-label="Enlarge video: Real play"><video src="assets/video/soccer-model-real.mp4" poster="assets/posters/soccer-model-real.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">Real play</span></figcaption></figure>
+          <div class="mgen">
+            <button class="rnav up" type="button" aria-label="Previous model" hidden>↑</button>
+            <div class="reel">
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="Seedance 2.0" aria-label="Enlarge video: Seedance 2.0"><video src="assets/video/soccer-model-sd20.mp4" poster="assets/posters/soccer-model-sd20.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">Seedance 2.0</span><span class="mt">closed</span><span class="rc">1 / 9</span></figcaption></figure>
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="Wan 3.0" aria-label="Enlarge video: Wan 3.0"><video src="assets/video/soccer-model-wan30.mp4" poster="assets/posters/soccer-model-wan30.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">Wan 3.0</span><span class="mt">closed</span><span class="rc">2 / 9</span></figcaption></figure>
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="Seedance 2.5" aria-label="Enlarge video: Seedance 2.5"><video src="assets/video/soccer-model-sd25.mp4" poster="assets/posters/soccer-model-sd25.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">Seedance 2.5</span><span class="mt">closed</span><span class="rc">3 / 9</span></figcaption></figure>
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="Grok Imagine Video 1.5" aria-label="Enlarge video: Grok Imagine Video 1.5"><video src="assets/video/soccer-model-grok15.mp4" poster="assets/posters/soccer-model-grok15.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">Grok Imagine Video 1.5</span><span class="mt">closed</span><span class="rc">4 / 9</span></figcaption></figure>
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="MiniMax H3 Max" aria-label="Enlarge video: MiniMax H3 Max"><video src="assets/video/soccer-model-h3max.mp4" poster="assets/posters/soccer-model-h3max.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">MiniMax H3 Max</span><span class="mt">closed</span><span class="rc">5 / 9</span></figcaption></figure>
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="MiniMax-H3 Base" aria-label="Enlarge video: MiniMax-H3 Base"><video src="assets/video/soccer-model-h3base.mp4" poster="assets/posters/soccer-model-h3base.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">MiniMax-H3 Base</span><span class="mt">open</span><span class="rc">6 / 9</span></figcaption></figure>
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="Wan 2.2" aria-label="Enlarge video: Wan 2.2"><video src="assets/video/soccer-model-wan22.mp4" poster="assets/posters/soccer-model-wan22.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">Wan 2.2</span><span class="mt">open</span><span class="rc">7 / 9</span></figcaption></figure>
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="HunyuanVideo 1.5" aria-label="Enlarge video: HunyuanVideo 1.5"><video src="assets/video/soccer-model-hy15.mp4" poster="assets/posters/soccer-model-hy15.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">HunyuanVideo 1.5</span><span class="mt">open</span><span class="rc">8 / 9</span></figcaption></figure>
+              <figure class="cell"><button type="button" class="vid" data-zoom data-cap="LTX-2 19B" aria-label="Enlarge video: LTX-2 19B"><video src="assets/video/soccer-model-ltx2.mp4" poster="assets/posters/soccer-model-ltx2.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><span class="mn">LTX-2 19B</span><span class="mt">open</span><span class="rc">9 / 9</span></figcaption></figure>
+            </div>
+            <button class="rnav down" type="button" aria-label="Next model">↓</button>
+          </div>
+        </div>
+        </div>
+        <div class="subsection" data-sport-switcher>
+        <div class="chapter-head sub-head">
+          <h3 class="group-title">Error Types of Seedance 2.0</h3>
+          <div class="switch" role="group" aria-label="Select sport">
+            <button type="button" data-sport="basketball" aria-pressed="true">Basketball</button>
+            <button type="button" data-sport="soccer" aria-pressed="false">Soccer</button>
+          </div>
+        </div>
+        <p class="lead">For the strongest model, experts found errors in <strong>34% of basketball</strong> and <strong>73% of soccer</strong> continuations in the repeated-sampling study.</p>
+        <div data-sport-panel="basketball" data-seq>
+          <p class="row-label">Physical errors</p>
+          <div class="fails">
+            <figure class="cell err"><button type="button" class="vid" data-zoom data-cap="Players appear, vanish, or change identity. A new defender appears to contest the three-pointer." aria-label="Enlarge video: Players appear, vanish, or change identity. A new defender appears to contest the three-pointer."><video src="assets/video/error-bb-appear.mp4" poster="assets/posters/error-bb-appear.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="et">Players appear, vanish, or change identity</div><div class="ed">A new defender appears to contest the three-pointer.</div></figcaption></figure>
+            <figure class="cell err"><button type="button" class="vid" data-zoom data-cap="Implausible ball physics. The ball suddenly flies across the court during a pass." aria-label="Enlarge video: Implausible ball physics. The ball suddenly flies across the court during a pass."><video src="assets/video/error-bb-ball.mp4" poster="assets/posters/error-bb-ball.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="et">Implausible ball physics</div><div class="ed">The ball suddenly flies across the court during a pass.</div></figcaption></figure>
+            <figure class="cell err"><button type="button" class="vid" data-zoom data-cap="Implausible player motion or body pose. The dunk is finished with an unnatural motion." aria-label="Enlarge video: Implausible player motion or body pose. The dunk is finished with an unnatural motion."><video src="assets/video/error-bb-motion.mp4" poster="assets/posters/error-bb-motion.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="et">Implausible player motion or body pose</div><div class="ed">The dunk is finished with an unnatural motion.</div></figcaption></figure>
+            <figure class="cell err"><button type="button" class="vid" data-zoom data-cap="Abrupt camera transition. The camera cuts to a close view during the play." aria-label="Enlarge video: Abrupt camera transition. The camera cuts to a close view during the play."><video src="assets/video/error-bb-camera.mp4" poster="assets/posters/error-bb-camera.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="et">Abrupt camera transition</div><div class="ed">The camera cuts to a close view during the play.</div></figcaption></figure>
+          </div>
+          <p class="row-label">Behavioral errors</p>
+          <div class="fails">
+            <figure class="cell err"><button type="button" class="vid" data-zoom data-cap="Unrealistically passive defense. The defense leaves the shooter wide open." aria-label="Enlarge video: Unrealistically passive defense. The defense leaves the shooter wide open."><video src="assets/video/error-bb-passive.mp4" poster="assets/posters/error-bb-passive.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="et">Unrealistically passive defense</div><div class="ed">The defense leaves the shooter wide open.</div></figcaption></figure>
+            <figure class="cell err"><button type="button" class="vid" data-zoom data-cap="Attack on the wrong basket. The team attacks in the wrong direction." aria-label="Enlarge video: Attack on the wrong basket. The team attacks in the wrong direction."><video src="assets/video/error-bb-wrong.mp4" poster="assets/posters/error-bb-wrong.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="et">Attack on the wrong basket</div><div class="ed">The team attacks in the wrong direction.</div></figcaption></figure>
+            <figure class="cell err"><button type="button" class="vid" data-zoom data-cap="Rule violation. The ball handler travels while dribbling." aria-label="Enlarge video: Rule violation. The ball handler travels while dribbling."><video src="assets/video/error-bb-rule.mp4" poster="assets/posters/error-bb-rule.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="et">Rule violation</div><div class="ed">The ball handler travels while dribbling.</div></figcaption></figure>
+          </div>
+        </div>
+        <div data-sport-panel="soccer" data-seq hidden>
+          <p class="row-label">Physical errors</p>
+          <div class="fails">
+            <figure class="cell err"><button type="button" class="vid" data-zoom data-cap="Players appear, vanish, or change identity. A defender appears during the play." aria-label="Enlarge video: Players appear, vanish, or change identity. A defender appears during the play."><video src="assets/video/error-soc-appear.mp4" poster="assets/posters/error-soc-appear.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="et">Players appear, vanish, or change identity</div><div class="ed">A defender appears during the play.</div></figcaption></figure>
+            <figure class="cell err"><button type="button" class="vid" data-zoom data-cap="Implausible ball physics. Two balls are on the pitch." aria-label="Enlarge video: Implausible ball physics. Two balls are on the pitch."><video src="assets/video/error-soc-ball.mp4" poster="assets/posters/error-soc-ball.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="et">Implausible ball physics</div><div class="ed">Two balls are on the pitch.</div></figcaption></figure>
+            <figure class="cell err"><button type="button" class="vid" data-zoom data-cap="Implausible player motion or body pose. The shot is taken with an anatomically impossible body pose." aria-label="Enlarge video: Implausible player motion or body pose. The shot is taken with an anatomically impossible body pose."><video src="assets/video/error-soc-motion.mp4" poster="assets/posters/error-soc-motion.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="et">Implausible player motion or body pose</div><div class="ed">The shot is taken with an anatomically impossible body pose.</div></figcaption></figure>
+            <figure class="cell err"><button type="button" class="vid" data-zoom data-cap="Abrupt camera transition. The camera cuts to a close view during the play." aria-label="Enlarge video: Abrupt camera transition. The camera cuts to a close view during the play."><video src="assets/video/error-soc-camera.mp4" poster="assets/posters/error-soc-camera.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="et">Abrupt camera transition</div><div class="ed">The camera cuts to a close view during the play.</div></figcaption></figure>
+          </div>
+          <p class="row-label">Behavioral errors</p>
+          <div class="fails">
+            <figure class="cell err"><button type="button" class="vid" data-zoom data-cap="Unrealistically passive defense. The defenders do not challenge the attack." aria-label="Enlarge video: Unrealistically passive defense. The defenders do not challenge the attack."><video src="assets/video/error-soc-passive.mp4" poster="assets/posters/error-soc-passive.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="et">Unrealistically passive defense</div><div class="ed">The defenders do not challenge the attack.</div></figcaption></figure>
+            <figure class="cell err"><button type="button" class="vid" data-zoom data-cap="Attack on the wrong goal. A defender shoots at their own goal." aria-label="Enlarge video: Attack on the wrong goal. A defender shoots at their own goal."><video src="assets/video/error-soc-wrong.mp4" poster="assets/posters/error-soc-wrong.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="et">Attack on the wrong goal</div><div class="ed">A defender shoots at their own goal.</div></figcaption></figure>
+            <figure class="cell err"><button type="button" class="vid" data-zoom data-cap="Rule violation. An attacker receives the ball in an offside position." aria-label="Enlarge video: Rule violation. An attacker receives the ball in an offside position."><video src="assets/video/error-soc-rule.mp4" poster="assets/posters/error-soc-rule.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="et">Rule violation</div><div class="ed">An attacker receives the ball in an offside position.</div></figcaption></figure>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter alternate" id="results">
+      <div class="wrap">
+        <p class="eyebrow">Scoring value</p>
+        <h2>Can Generated Plays Create Better Scoring Chances?</h2>
+        <p class="lead">Sampling more alternatives raises the best estimated scoring value on average. At 16 samples, it reaches <strong>1.54 expected points</strong> in basketball and <strong>0.28 expected goals</strong> in soccer.</p>
+        <div class="chart-grid">
+          <figure class="chart">
+            <figcaption><strong>Basketball</strong><span>Expected points</span></figcaption>
+            <img src="assets/figures/basketball-value.svg" alt="Basketball: best-of-k estimated values are 0.73, 1.03, 1.26, 1.42, 1.49, and 1.54 at k = 1, 2, 4, 8, 12, and 16, compared with 1.02 for the real play." loading="lazy">
+          </figure>
+          <figure class="chart">
+            <figcaption><strong>Soccer</strong><span>Expected goals</span></figcaption>
+            <img src="assets/figures/soccer-value.svg" alt="Soccer: best-of-k estimated values are 0.04, 0.08, 0.13, 0.21, 0.25, and 0.28 at k = 1, 2, 4, 8, 12, and 16, compared with 0.08 for the real play." loading="lazy">
+          </figure>
+        </div>
+        <p class="note">The best-of-k score is averaged over 100 scenes per sport.</p>
+
+        <div class="preference-layout">
+          <div><h3>Which play would experts recommend?</h3><p class="lead">Experts preferred the generated play more often than the real play in both sports.</p></div>
+          <figure class="preference chart">
+            <div class="legend"><span class="gen-key">Generated</span><span class="tie-key">No preference</span><span class="real-key">Real</span></div>
+            <figcaption>Basketball</figcaption>
+            <div class="stack" role="img" aria-label="Basketball: 51% generated, 34% no preference, 15% real"><span class="gen" style="width:51%">51%</span><span class="tie" style="width:34%">34%</span><span class="actual" style="width:15%">15%</span></div>
+            <figcaption>Soccer</figcaption>
+            <div class="stack" role="img" aria-label="Soccer: 49% generated, 17% no preference, 34% real"><span class="gen" style="width:49%">49%</span><span class="tie" style="width:17%">17%</span><span class="actual" style="width:34%">34%</span></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="diversity">
+      <div class="wrap" data-sport-switcher>
+        <div class="chapter-head">
+          <div><p class="eyebrow">Strategy diversity</p><h2>Does Sampling Produce Different Plays?</h2></div>
+          <div class="switch" role="group" aria-label="Select sport">
+            <button type="button" data-sport="basketball" aria-pressed="true">Basketball</button>
+            <button type="button" data-sport="soccer" aria-pressed="false">Soccer</button>
+          </div>
+        </div>
+        <p class="lead">At 16 samples per scene, the realistic continuations follow an average of <strong>6.4 distinct strategies</strong> in basketball and <strong>2.9</strong> in soccer.</p>
+        <div class="diversity-grid">
+          <div>
+            <div data-sport-panel="basketball">
+              <div class="play-grid" data-seq>
+                <figure class="cell"><button type="button" class="vid" data-zoom data-cap="Pass inside for a shot at the rim" aria-label="Enlarge video: Pass inside for a shot at the rim"><video src="assets/video/basketball-inside.mp4" poster="assets/posters/basketball-inside.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="st">Pass inside for a shot at the rim</div></figcaption></figure>
+                <figure class="cell"><button type="button" class="vid" data-zoom data-cap="Drive and kick out for a three" aria-label="Enlarge video: Drive and kick out for a three"><video src="assets/video/basketball-kickout.mp4" poster="assets/posters/basketball-kickout.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="st">Drive and kick out for a three</div></figcaption></figure>
+                <figure class="cell"><button type="button" class="vid" data-zoom data-cap="Pull up for a contested jumper" aria-label="Enlarge video: Pull up for a contested jumper"><video src="assets/video/basketball-jumper.mp4" poster="assets/posters/basketball-jumper.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="st">Pull up for a contested jumper</div></figcaption></figure>
+                <figure class="cell"><button type="button" class="vid" data-zoom data-cap="Find the corner shooter" aria-label="Enlarge video: Find the corner shooter"><video src="assets/video/basketball-corner.mp4" poster="assets/posters/basketball-corner.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="st">Find the corner shooter</div></figcaption></figure>
+              </div>
+              <p class="note sequence-note">All four generated plays start from the same basketball frame.</p>
+            </div>
+            <div data-sport-panel="soccer" hidden>
+              <div class="play-grid" data-seq>
+                <figure class="cell"><button type="button" class="vid" data-zoom data-cap="High cross" aria-label="Enlarge video: High cross"><video src="assets/video/soccer-strategy-cross.mp4" poster="assets/posters/soccer-strategy-cross.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="st">High cross</div></figcaption></figure>
+                <figure class="cell"><button type="button" class="vid" data-zoom data-cap="Dribble to the top of the box, then a high cross" aria-label="Enlarge video: Dribble to the top of the box, then a high cross"><video src="assets/video/soccer-strategy-dribble-cross.mp4" poster="assets/posters/soccer-strategy-dribble-cross.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="st">Dribble to the top of the box, then a high cross</div></figcaption></figure>
+                <figure class="cell"><button type="button" class="vid" data-zoom data-cap="Dribble, then a short pass to the top of the box, then a shot" aria-label="Enlarge video: Dribble, then a short pass to the top of the box, then a shot"><video src="assets/video/soccer-strategy-pass-shot.mp4" poster="assets/posters/soccer-strategy-pass-shot.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="st">Dribble, then a short pass to the top of the box, then a shot</div></figcaption></figure>
+                <figure class="cell"><button type="button" class="vid" data-zoom data-cap="The ball carrier dribbles and shoots" aria-label="Enlarge video: The ball carrier dribbles and shoots"><video src="assets/video/soccer-strategy-dribble-shot.mp4" poster="assets/posters/soccer-strategy-dribble-shot.webp" muted playsinline preload="none" data-auto></video></button><figcaption class="cap"><div class="st">The ball carrier dribbles and shoots</div></figcaption></figure>
+              </div>
+              <p class="note sequence-note">All four generated plays start from the same soccer frame.</p>
+            </div>
+          </div>
+          <figure class="chart strategies-chart">
+            <figcaption><strong>Distinct strategies per scene</strong></figcaption>
+            <img src="assets/figures/strategies.svg" alt="The average number of distinct strategies increases from 0.7 to 6.4 in basketball and from 0.3 to 2.9 in soccer as the number of generated continuations increases from one to sixteen." loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter alternate" id="alternatives">
+      <div class="wrap">
+        <p class="eyebrow">Alternative plays</p>
+        <h2>Can We Find Several Good Alternatives?</h2>
+        <p class="lead">In most scenes, more than one of the generated strategies improves on the real play.</p>
+        <div class="btable-wrap">
+          <table class="btable">
+            <caption>Share of scenes with at least N generated strategies that match or exceed the value of the real play</caption>
+            <thead><tr><td></td><th scope="col">≥ 2 strategies</th><th scope="col">≥ 3 strategies</th><th scope="col" class="sep small">Better strategies per scene,<br>on average</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="sw" style="background:#c47f2e"></span>Basketball</th><td>91%</td><td>79%</td><td class="sep">4.3</td></tr>
+              <tr><th scope="row"><span class="sw" style="background:#3b8ee6"></span>Soccer</th><td>72%</td><td>39%</td><td class="sep">2.2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter conclusion" id="conclusion">
+      <div class="wrap">
+        <p class="eyebrow">Summary</p>
+        <h2>Takeaways</h2>
+        <p class="lead">Pretrained video generators, combined with plausibility screening and value-based selection, can serve as zero-shot simulators of strategic behavior. Realism remains their main limitation.</p>
+        <ol class="findings">
+          <li><strong>Realism</strong><p>Most generators fail to produce coherent multi-agent plays. Even the strongest model, Seedance 2.0, still produces errors in <b>34%</b> of its basketball and <b>73%</b> of its soccer continuations.</p></li>
+          <li><strong>Value</strong><p>The best of 16 continuations reaches <b>1.54</b> expected points in basketball and <b>0.28</b> expected goals in soccer, compared with 1.02 and 0.08 for the real plays. Experts also recommend the generated play more often than the real play.</p></li>
+          <li><strong>Diversity</strong><p>Realistic continuations discover <b>6.4</b> different strategies per scene in basketball and <b>2.9</b> in soccer. In most scenes, more than one discovered strategy can improve on the real play.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="chapter alternate about" id="about">
+      <div class="wrap">
+        <p class="eyebrow">Authors · Paper · Code · Data</p>
+        <div class="about-grid">
+          <div>
+            <h3 class="about-label">Authors</h3>
+            <p class="author-list"><a href="https://texaser.github.io/" target="_blank" rel="noopener">Han Yi</a><sup>*</sup> · <a href="https://yulupan00.github.io/" target="_blank" rel="noopener">Yulu Pan</a><sup>*</sup> · <a href="https://www.gedasbertasius.com/" target="_blank" rel="noopener">Gedas Bertasius</a></p>
+            <p class="affil">UNC Chapel Hill &nbsp;·&nbsp; <sup>*</sup> Equal contribution</p>
+          </div>
+          <div>
+            <h3 class="about-label">Resources</h3>
+            <ul class="resources">
+              <li><div class="pending"><strong>Paper (arXiv)</strong><span>Coming soon</span></div></li>
+              <li><div class="pending"><strong>Code (GitHub)</strong><span>Coming soon</span></div></li>
+              <li><div class="pending"><strong>Dataset</strong><span>Coming soon</span></div></li>
+              <li><a href="assets/video/promo.mp4"><strong>Project video</strong><span>promo.mp4 →</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="about-label">Cite</h3>
+            <pre class="cite">@article{yi2026strategic,
+  author  = {Han Yi and Yulu Pan and Gedas Bertasius},
+  title   = {Can Video Generators Simulate Strategic Behavior?},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</pre>
+          </div>
+        </div>
+        <p class="site-foot"><span>Can Video Generators Simulate Strategic Behavior? · UNC Chapel Hill</span><a href="#top">Back to top ↑</a></p>
+      </div>
+    </footer>
+  </main>
+  <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Enlarged video" hidden>
+    <button type="button" class="zoom-close" aria-label="Close enlarged video">×</button>
+    <video muted playsinline controls loop></video>
+    <p class="zoom-cap"></p>
+    <p class="zoom-hint">Click outside the video or press Esc to close</p>
+  </div>
+</body>
+</html>
