@@ -66,6 +66,9 @@ section[id], footer[id] { scroll-margin-top: 80px; }
 .hero h1 { font: 700 clamp(2.4rem, 6vw, 5.6rem)/1.02 var(--sans); letter-spacing: -.055em; max-width: 21ch; margin: 0 auto; text-wrap: balance; }
 .authors { margin-top: 25px; font-size: clamp(1rem, 1.8vw, 1.375rem); font-weight: 600; }
 .affiliation { margin-top: 4px; color: var(--muted); }
+.hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+.hero-links a { padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--white); font-weight: 600; font-size: .95rem; text-decoration: none; transition: border-color .2s, color .2s; }
+.hero-links a:hover, .hero-links a:focus-visible { border-color: var(--blue); color: var(--blue); }
 .equal { margin-top: 5px; }
 
 .chapter { padding-block: clamp(44px, 6.8vw, 91px); border-top: 1px solid #2c3038; }
